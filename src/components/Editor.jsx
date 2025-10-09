@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import S from "./style/style";
-const Editor = ({ onCreate }) => {
+const Editor = ({ onCreate, onUpdate }) => {
   const [content, setContent] = useState("");
   const contentRef = useRef();
 
@@ -20,6 +20,7 @@ const Editor = ({ onCreate }) => {
     }
 
     onCreate(content);
+
     setContent("");
   };
   return (

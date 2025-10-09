@@ -3,7 +3,7 @@ import { useState } from "react";
 import check from "./img/check.png";
 import TodoItem from "./TodoItem";
 
-const List = ({ todos }) => {
+const List = ({ todos, onUpdate, onDelete }) => {
   const [search, setSearch] = useState("");
 
   const onChangeSearch = (e) => {
@@ -33,7 +33,14 @@ const List = ({ todos }) => {
       />
       <S.Todowrapper>
         {filteredTodos.map((todo) => {
-          return <TodoItem key={todo.id} {...todo} />;
+          return (
+            <TodoItem
+              onUpdate={onUpdate}
+              onDelete={onDelete}
+              key={todo.id}
+              {...todo}
+            />
+          );
         })}
       </S.Todowrapper>
     </S.List>
