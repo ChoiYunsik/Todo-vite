@@ -1,10 +1,10 @@
 import S from "./style/style";
-const TodoItem = () => {
+const TodoItem = ({ id, isDone, content, date }) => {
   return (
     <S.TodoItemWrapper>
-      <input type="checkbox" />
-      <S.TodoContent>Todo...</S.TodoContent>
-      <S.TodoDate>Date</S.TodoDate>
+      <input readOnly checked={isDone} type="checkbox" />
+      <S.TodoContent>{content}</S.TodoContent>
+      <S.TodoDate>{new Date(date).toLocaleDateString()}</S.TodoDate>
       <button>삭제</button>
     </S.TodoItemWrapper>
   );

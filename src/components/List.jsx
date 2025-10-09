@@ -1,18 +1,40 @@
 import S from "./style/style";
+import { useState } from "react";
 import check from "./img/check.png";
 import TodoItem from "./TodoItem";
 
-const List = () => {
+const List = ({ todos }) => {
+  const [search, setSearch] = useState("");
+
+  const onChangeSearch = (e) => {
+    setSearch(e.target.value);
+  };
+
+  const getFilteredData = () => {
+    if (search === "") {
+      return todos;
+    }
+    return todos.filter((todo) =>
+      todo.content.toLowerCase().includes(search.toLowerCase())
+    );
+  };
+
+  const filteredTodos = getFilteredData();
+
   return (
     <S.List>
       <S.ListTitle>
         Todo list <img src={check} />
       </S.ListTitle>
-      <S.SearchBar placeholder="검색어를 입력하세요" />
+      <S.SearchBar
+        value={search}
+        onChange={onChangeSearch}
+        placeholder="검색어를 입력하세요"
+      />
       <S.Todowrapper>
-        <TodoItem />
-        <TodoItem />
-        <TodoItem />
+        {filteredTodos.map((todo) => {
+          return <TodoItem key={todo.id} {...todo} />;
+        })}
       </S.Todowrapper>
     </S.List>
   );
